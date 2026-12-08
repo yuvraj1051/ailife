@@ -1,0 +1,10 @@
+{
+	"_comment": "Voice catalog. In Milestone 1 only the selection is stored and hot-swappable (config key voice.id). Text-to-speech arrives in Milestone 2 (Kokoro-82M voices).",
+	"voices": [
+		{"id": "af_heart", "label": "Heart (warm, default)"},
+		{"id": "af_bella", "label": "Bella (bright)"},
+		{"id": "af_nicole", "label": "Nicole (soft)"},
+		{"id": "af_sarah", "label": "Sarah (calm)"},
+		{"id": "af_sky", "label": "Sky (light)"}
+	]
+}

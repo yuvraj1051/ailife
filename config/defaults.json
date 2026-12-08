@@ -1,0 +1,61 @@
+{
+	"companion": {
+		"name": "Mira",
+		"user_name": ""
+	},
+	"avatar": {
+		"path": "",
+		"yaw_degrees": 0.0,
+		"breathing": true,
+		"spring_fallback": "auto",
+		"skeleton_debug": false
+	},
+	"llm": {
+		"autostart": true,
+		"model_id": "auto",
+		"model_path": "",
+		"backend": "auto",
+		"server_path": "",
+		"extra_model_dirs": [],
+		"linked_models": [],
+		"extra_args": [],
+		"ctx": 4096,
+		"threads": 0,
+		"ngl": 0,
+		"ngl_vulkan": 99,
+		"temperature": 0.8,
+		"top_p": 0.95,
+		"max_tokens": 400,
+		"history_turns": 12,
+		"startup_timeout_sec": 240,
+		"request_idle_timeout_sec": 90
+	},
+	"voice": {
+		"id": "af_heart",
+		"speed": 1.0,
+		"pitch": 0.0,
+		"warmth": 0.5
+	},
+	"net": {
+		"allow_loopback_fallback": false
+	},
+	"governor": {
+		"force_llm_load": false
+	},
+	"budget": {
+		"total_gb": 0,
+		"headroom_gb": 0.7,
+		"min_fps": 30,
+		"llm_max_gb": 2.8
+	},
+	"benchmark": {
+		"target_tok_s": 8.0,
+		"floor_tok_s": 4.0,
+		"max_ttft_ms": 2500,
+		"try_vulkan": true
+	},
+	"render": {
+		"shadows": true,
+		"max_fps": 60
+	}
+}

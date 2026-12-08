@@ -1,0 +1,32 @@
+{
+	"_comment": "Catalog used to recognise installed GGUF files by file name (case-insensitive wildcard match). Any other .gguf in models/llm is offered as a 'custom' model. quality_rank decides which model wins when several are fast enough. est_ram_mb = weights + KV cache + overhead and is used by the Governor to decide whether a load fits in free RAM.",
+	"models": [
+		{
+			"id": "qwen3.5-4b",
+			"label": "Qwen3.5 4B (Q4)",
+			"quality_rank": 40,
+			"est_ram_mb": 3000,
+			"ctx": 4096,
+			"platforms": ["windows", "android"],
+			"patterns": ["*qwen3.5-4b*q4_k_m*.gguf", "*qwen3.5-4b*q4*.gguf", "*qwen3.5-4b*.gguf"]
+		},
+		{
+			"id": "qwen3.5-2b",
+			"label": "Qwen3.5 2B (Q4)",
+			"quality_rank": 30,
+			"est_ram_mb": 1700,
+			"ctx": 4096,
+			"platforms": ["windows", "android"],
+			"patterns": ["*qwen3.5-2b*q4_k_m*.gguf", "*qwen3.5-2b*q4*.gguf", "*qwen3.5-2b*.gguf"]
+		},
+		{
+			"id": "qwen3.5-0.8b",
+			"label": "Qwen3.5 0.8B (Q4)",
+			"quality_rank": 20,
+			"est_ram_mb": 900,
+			"ctx": 4096,
+			"platforms": ["windows", "android"],
+			"patterns": ["*qwen3.5-0.8b*q4_k_m*.gguf", "*qwen3.5-0.8b*q4*.gguf", "*qwen3.5-0.8b*.gguf"]
+		}
+	]
+}

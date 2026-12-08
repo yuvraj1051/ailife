@@ -1,0 +1,16 @@
+[configuration]
+entry_symbol = "ailife_init"
+compatibility_minimum = "4.4"
+
+[libraries]
+windows.debug.x86_64 = "res://bin/libailife.windows.template_debug.x86_64.dll"
+windows.release.x86_64 = "res://bin/libailife.windows.template_release.x86_64.dll"
+android.debug.arm64 = "res://bin/libailife.android.template_debug.arm64.so"
+android.release.arm64 = "res://bin/libailife.android.template_release.arm64.so"
+
+[dependencies]
+; The llama.cpp server for Android is shipped as a "native library" so Android
+; extracts it to the app's native-library directory, the only place an app may
+; execute a binary from on Android 10+. It is NOT loaded by Godot.
+android.debug.arm64 = {"res://bin/android/libllama_server.so": ""}
+android.release.arm64 = {"res://bin/android/libllama_server.so": ""}

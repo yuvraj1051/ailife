@@ -1,0 +1,43 @@
+name: ci-tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint-and-python-mirrors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/lint_gd.py
+      - run: python tests/python_mirror/tag_parser_proto.py
+      - run: python tests/python_mirror/http_proto.py
+      - run: python tests/python_mirror/spring_sim.py
+
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash native_tests/run.sh
+
+  godot-unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+          use-dotnet: false
+          include-templates: false
+      - name: Install godot-vrm addon (needed so the project opens cleanly)
+        run: |
+          git clone --depth 1 https://github.com/V-Sekai/godot-vrm vrm-src
+          mkdir -p addons
+          cp -r vrm-src/addons/* addons/
+      - run: godot --headless --path . --import || true
+      - run: godot --headless --path . --import || true
+      - run: godot --headless --path . -s res://tests/run_tests.gd

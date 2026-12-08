@@ -1,0 +1,31 @@
+# Godot
+.godot/
+.import/
+export_credentials.cfg
+*.translation
+# Builds
+build/
+android/
+*.apk
+*.aab
+# Native build outputs and downloaded tools (re-created by CI / setup script)
+godot-cpp/
+bin/*
+!bin/.gitkeep
+.sconsign.dblite
+*.obj
+*.o
+*.exp
+*.lib
+# Large / downloaded assets (see README)
+models/llm/*
+!models/llm/.gitkeep
+avatars/*
+!avatars/.gitkeep
+addons/
+tools/_cache/
+tools/_godot/
+# Test binaries
+native_tests/test_uds_core
+native_tests/server.log
+__pycache__/
